@@ -1,0 +1,12 @@
+services:
+  seaport:
+    build: .
+    container_name: seaport_app
+    ports:
+      - "5003:5003"
+    environment:
+      - SEAPORT_ESP32_IP=${SEAPORT_ESP32_IP:-10.10.10.215}
+      - SEAPORT_DB_PATH=/app/data/sea_port.db
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

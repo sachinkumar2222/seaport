@@ -12,7 +12,7 @@ POLL_SUCCESSES_BEFORE_ONLINE = 2
 
 POLL_INTERVAL_SEC = 0.5           # RFID and sensor poll cadence
 TELEMETRY_INTERVAL_SEC = 2         # how often a telemetry row is stored
-DB_PATH = "sea_port.db"
+DB_PATH = os.environ.get("SEAPORT_DB_PATH", "sea_port.db")
 HISTORY_KEEP_DAYS = 31              # telemetry rows older than this are deleted
 HISTORY_MAX_POINTS = 180           # history API downsamples to about this many points
 MAX_COUNT_GAP_SEC = 10             # longer gaps between polls are not credited to counters
